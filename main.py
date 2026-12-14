@@ -1,20 +1,17 @@
 #!/usr/bin/env python3
-"""What Your Phone Battery Really Thinks of You Wins — one-line entry."""
-
 import os
-from pathlib import Path
 
-LINE = (
-    "I've watched you refresh a dead conversation 200 times — "
-    "trust me, my charge isn't the only thing that isn't coming back."
-)
+ENTRY = "At 3%, I'm watching you open the fridge again, hoping new food spawned."
 
 
-def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "./out")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "output.txt").write_text(LINE + "\n", encoding="utf-8")
-    print(LINE)
+def main():
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    data = (ENTRY + "\n").encode("utf-8")
+    for name in ("entry.txt", "output.txt"):
+        with open(os.path.join(output_dir, name), "wb") as f:
+            f.write(data)
+    print(ENTRY)
 
 
 if __name__ == "__main__":
