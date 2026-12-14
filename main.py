@@ -1,20 +1,17 @@
 #!/usr/bin/env python3
-"""Write the battery's one-line verdict to entry.txt.
+"""Write the battery's final verdict to entry.txt.
 
-Construction: the 20%/10%/5% warning countdown sets up the battery as a
-weary witness, the procrastination-video title names the owner's habit,
-and the deadpan congratulations at 3% delivers the verdict — the one
-thing they finally finished was the video (and the battery).
+The line is a single sentence from a phone battery at 3%, judging its
+owner by one recognisable everyday moment: texting "on my way" from
+the couch.
 """
 
 import os
 from pathlib import Path
 
-LINE = (
-    "You ignored my 20%, 10%, and 5% warnings to finish a video called "
-    "'Why You Procrastinate,' so at 3%, congratulations on finally "
-    "finishing something."
-)
+# "Last 3%" already says the power is nearly gone, so the line spends
+# no words repeating it and lands straight on the owner's signature lie.
+LINE = "Last 3%: just enough to text 'on my way' from your couch, your signature move."
 
 
 def main() -> None:
