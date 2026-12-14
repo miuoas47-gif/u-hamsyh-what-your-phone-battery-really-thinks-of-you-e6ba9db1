@@ -1,26 +1,18 @@
 #!/usr/bin/env python3
-"""What Your Phone Battery Really Thinks of You — a one-liner entry."""
+"""What Your Phone Battery Really Thinks of You Wins — a one-line entry."""
 
 import os
 from pathlib import Path
 
-ENTRY = "At 100% you ignore me, at 5% you suddenly believe in God."
+ENTRY = "I warned you at 20%, 10%, and 5%; at 1%, this isn't my sudden death — it's the documentary you directed all day."
 
 
-def resolve_output_dir() -> Path:
-    configured = os.environ.get("MAKEFUN_OUTPUT_DIR", "").strip()
-    return Path(configured) if configured else Path("./out")
-
-
-def main() -> int:
-    output_dir = resolve_output_dir()
+def main() -> None:
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "./out")
     output_dir.mkdir(parents=True, exist_ok=True)
-    # Write explicit bytes so the file is always UTF-8 with exactly one
-    # trailing newline, independent of platform text-mode translation.
-    (output_dir / "entry.txt").write_bytes((ENTRY + "\n").encode("utf-8"))
+    (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
     print(ENTRY)
-    return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
