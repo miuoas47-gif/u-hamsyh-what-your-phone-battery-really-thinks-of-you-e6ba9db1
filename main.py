@@ -1,24 +1,26 @@
 #!/usr/bin/env python3
-"""Write a one-line verdict from a phone battery on its last 3%."""
+"""What Your Phone Battery Really Thinks of You — a one-liner entry."""
 
 import os
 from pathlib import Path
 
-LINE = (
-    "I've survived your 2 a.m. 'how to sleep better' search "
-    "at full brightness; at 3%, I'm not dying, I'm clocking out."
-)
+ENTRY = "At 100% you ignore me, at 5% you suddenly believe in God."
 
 
-def main() -> None:
-    assert "\n" not in LINE and "\r" not in LINE
-    assert 1 <= len(LINE) <= 200, len(LINE)
-    assert len(LINE.split()) <= 25, len(LINE.split())
+def resolve_output_dir() -> Path:
+    configured = os.environ.get("MAKEFUN_OUTPUT_DIR", "").strip()
+    return Path(configured) if configured else Path("./out")
 
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "./out")
+
+def main() -> int:
+    output_dir = resolve_output_dir()
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    # Write explicit bytes so the file is always UTF-8 with exactly one
+    # trailing newline, independent of platform text-mode translation.
+    (output_dir / "entry.txt").write_bytes((ENTRY + "\n").encode("utf-8"))
+    print(ENTRY)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
