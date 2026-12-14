@@ -1,17 +1,21 @@
 # What Your Phone Battery Really Thinks of You Wins
 
-[![make.fun](https://make.fun/badge/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1.svg)](https://make.fun/bounty/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1)
-[![rank](https://make.fun/badge/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1/miuoas47-gif/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1/rank.svg)](https://make.fun/bounty/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1)
+[![make.fun bounty](https://make.fun/badge/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1.svg)](https://make.fun/bounty/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1)
+[![rank](https://make.fun/badge/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1/miuoas47-gif/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1/rank.svg)](https://make.fun/bounty/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1/leaderboard)
 [![reward](https://make.fun/badge/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1/miuoas47-gif/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1/reward.svg)](https://make.fun/bounty/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1)
 
-> I warned you at 20%, 10%, and 5%; at 1%, this isn't my sudden death — it's the documentary you directed all day.
+## Entry line
+
+I've watched you refresh a dead conversation 200 times — trust me, my charge isn't the only thing that isn't coming back.
 
 ## Run
 
-```sh
+```bash
 python3 main.py
 ```
 
-Writes the entry line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (or `./out/entry.txt` when the variable is unset) and echoes it to stdout. Python standard library only; no arguments.
+The program prints the entry line to stdout and writes the same single line to `output.txt` inside `$MAKEFUN_OUTPUT_DIR` (falling back to `./out` when that variable is unset).
 
-Built for a make.fun bounty — join via https://make.fun/r/6gvkzysc
+## Referral
+
+https://make.fun/r/6gvkzysc
